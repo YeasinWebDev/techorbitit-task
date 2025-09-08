@@ -2,10 +2,17 @@ import logo from '../../assets/images/logo.png'
 import Button from './Button';
 import { FaFacebookF } from "react-icons/fa6";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const Footer = () => {
     return (
-        <footer className='mt-20'>
+        <motion.footer
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+            className='mt-20'
+        >
             {/* Top Section */}
             <div className="bg-[#002b55] text-white m-4 rounded-3xl  py-10 px-6 md:py-16">
                 <div className="max-w-7xl mx-auto">
@@ -111,7 +118,7 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-        </footer>
+        </motion.footer>
     );
 };
 

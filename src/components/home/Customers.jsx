@@ -9,11 +9,20 @@ import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import { FaArrowLeftLong, FaArrowRightLong } from 'react-icons/fa6';
+import { motion } from 'framer-motion';
 
 function Customers() {
     return (
         <div className='mt-20 flex flex-col items-center mb-20'>
-            <h2 className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'>Why Customers Love ❤️ Us?</h2>
+            <motion.h2
+                initial={{ opacity: 0, y: -50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+                className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'
+            >
+                Why Customers Love ❤️ Us?
+            </motion.h2>
 
             <div>
                 <Swiper
@@ -22,10 +31,10 @@ function Customers() {
                         nextEl: ".custom-next-cus",
                         prevEl: ".custom-prev-cus",
                     }}
-                    // autoplay={{
-                    //     delay: 2500,
-                    //     disableOnInteraction: false,
-                    // }}
+                    autoplay={{
+                        delay: 2500,
+                        disableOnInteraction: false,
+                    }}
                     spaceBetween={50}
                     className="relative"
                     slidesPerView={1}
@@ -36,7 +45,12 @@ function Customers() {
                             className="!w-[100%]"
                         >
                             <div className='flex items-center justify-center md:gap-2 lg:gap-10 w-full'>
-                                <div className='bg-[#f2f4f6] p-4 rounded-2xl w-[60%] md:w-[60%] xl:w-[60%] h-[18rem] md:h-[24rem] relative'>
+                                <motion.div
+                                    initial={{ opacity: 0, y: -50 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    // viewport={{ once: true }}
+                                    transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+                                    className='bg-[#f2f4f6] p-4 rounded-2xl w-[60%] md:w-[60%] xl:w-[60%] h-[18rem] md:h-[24rem] relative'>
                                     {/* left top */}
                                     <div className='p-4'>
                                         <img src={quote} alt="quote" className='w-10 h-10 md:w-14 md:h-14 object-contain' />
@@ -59,15 +73,20 @@ function Customers() {
                                             <FaArrowRightLong className='w-3 h-3 md:w-5 md:h-5' color='black' />
                                         </button>
                                     </div>
-                                </div>
+                                </motion.div>
 
                                 {/* right side */}
-                                <div className='bg-[#f2f4f6] p-4 rounded-2xl w-[30%] xl:w-[20%] h-[24rem] hidden md:flex'>
+                                <motion.div
+                                    initial={{ opacity: 0, y: -50 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    // viewport={{ once: true }}
+                                    transition={{ duration: 0.8, delay: 0.4, ease: "easeInOut" }}
+                                    className='bg-[#f2f4f6] p-4 rounded-2xl w-[30%] xl:w-[20%] h-[24rem] hidden md:flex'>
                                     <div className='relative rounded-2xl overflow-hidden w-full h-full'>
                                         <img src={logo} alt="logo" className="absolute w-14 h-14 bg-white p-1 rounded-full right-1 top-1 object-contain" />
                                         <img src={product.image} alt="" className='w-full h-full object-cover' />
                                     </div>
-                                </div>
+                                </motion.div>
                             </div>
                         </SwiperSlide>
                     ))}

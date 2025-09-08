@@ -12,13 +12,24 @@ import land2 from '../../assets/images/land-2.png';
 import land3 from '../../assets/images/land-3.png';
 import land4 from '../../assets/images/land-4.png';
 import Button from "../common/Button";
+import { motion } from "framer-motion";
 
 function Products() {
     return (
         <div className='my-20'>
             <div>
-                <h2 className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'>Agricultural Products</h2>
-                <div className="relative w-full">
+                <motion.h2
+                    initial={{ opacity: 0, y: -50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.8, ease: "easeInOut" }}
+                    viewport={{ once: true }}
+                    className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'
+                >
+                    Agricultural Products
+                </motion.h2>
+                <motion.div
+                    className="relative w-full"
+                >
                     <button className="custom-prev-arg absolute left-0 lg:-left-5 xl:-left-9 top-1/2 -translate-y-1/2 z-40 p-2 lg:p-4 bg-white border rounded-full cursor-pointer">
                         <FaArrowLeftLong size={20} color='black' />
                     </button>
@@ -56,24 +67,37 @@ function Products() {
                             }
                         }
                     >
-                        {agrProduct.map((product) => (
+                        {agrProduct.map((product, index) => (
                             <SwiperSlide
                                 key={product.id}
-                                className="w-full xl:min-w-[19rem] h-[23rem] bg-[#f2f4f6] p-3 rounded-xl"
                             >
-                                <div >
+                                <motion.div
+                                    initial={{ opacity: 0, y: -50 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    transition={{ duration: 0.6, delay: (index % 4) * 0.4, ease: "easeInOut" }}
+                                    className="w-full xl:min-w-[19rem] h-[24rem] bg-[#f2f4f6] p-3 rounded-xl"
+                                >
                                     <img src={product.image} alt={product.name} className="w-full h-[13.75rem] object-cover" />
                                     <h2 className="pl-3 text-[1.125rem] font-semibold pt-4">{product.name}</h2>
                                     <p className="pl-3 text-[0.88rem] font-semibold pt-2 text-[#575858] mb-5">{product.price}</p>
                                     <Button button="Shop Now" />
-                                </div>
+                                </motion.div>
                             </SwiperSlide>
                         ))}
                     </Swiper>
-                </div>
+                </motion.div>
             </div>
             <div className="mt-24 mb-10">
-                <h2 className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'>Landscape Products</h2>
+                <motion.h2
+                    initial={{ opacity: 0, y: -50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                    viewport={{ once: true }}
+                    className='font-medium text-[20px] md:text-[30px] lg:text-[42px] mb-5'
+                >
+                    Landscape Products
+                </motion.h2>
                 <div className="relative w-full">
                     <button className="custom-prev-land bg-white absolute left-0 lg:-left-5 xl:-left-9 top-1/2 -translate-y-1/2 z-40 p-2 lg:p-4 border rounded-full cursor-pointer">
                         <FaArrowLeftLong size={20} color='black' />
@@ -112,15 +136,22 @@ function Products() {
                             }
                         }
                     >
-                        {landProduct.map((product) => (
+                        {landProduct.map((product, landindex) => (
                             <SwiperSlide
                                 key={product.id}
-                                className="w-full xl:min-w-[19rem] h-[23rem] bg-[#f2f4f6] p-3 rounded-xl"
                             >
-                                <img src={product.image} alt={product.name} className="w-full h-[13.75rem] object-cover" />
-                                <h2 className="pl-3 text-[1.125rem] font-semibold pt-4">{product.title}</h2>
-                                <p className="pl-3 text-[0.88rem] font-semibold pt-2 text-[#575858] mb-5">{product.price}</p>
-                                <Button button="Shop Now" />
+                                <motion.div
+                                    initial={{ opacity: 0, y: -50 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    transition={{ duration: 0.6, delay: (landindex % 4) * 0.4, ease: "easeInOut" }}
+                                    className="w-full xl:min-w-[19rem] h-[24rem] bg-[#f2f4f6] p-3 rounded-xl"
+                                >
+                                    <img src={product.image} alt={product.name} className="w-full h-[13.75rem] object-cover" />
+                                    <h2 className="pl-3 text-[1.125rem] font-semibold pt-4">{product.title}</h2>
+                                    <p className="pl-3 text-[0.88rem] font-semibold pt-2 text-[#575858] mb-5">{product.price}</p>
+                                    <Button button="Shop Now" />
+                                </motion.div>
                             </SwiperSlide>
                         ))}
                     </Swiper>

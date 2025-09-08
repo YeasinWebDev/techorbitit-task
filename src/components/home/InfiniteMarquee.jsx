@@ -1,9 +1,14 @@
 import customerBorder from "../../assets/images/customer-border.png";
-
+import { motion } from 'framer-motion';
 function InfiniteMarquee() {
     return (
         <div>
-            <div className="overflow-hidden bg-[#d9ecff] h-[4.5rem] -rotate-[2deg] my-10 border-y flex items-center">
+            <motion.div
+             initial={{ opacity: 0, scale: 0 }}
+             whileInView={{ opacity: 1, scale: 1 }}
+             transition={{ duration: 0.8, ease: "easeInOut" }}
+             viewport={{ once: true }}
+             className="overflow-hidden bg-[#d9ecff] h-[4.5rem] -rotate-[2deg] my-10 border-y flex items-center">
                 <div className="flex animate-marquee gap-10">
                     {marque.map((product, i) => (
                         <div key={i} className="flex items-center gap-5">
@@ -14,9 +19,7 @@ function InfiniteMarquee() {
                         </div>
                     ))}
                 </div>
-            </div>
-
-
+            </motion.div>
         </div>
     )
 }

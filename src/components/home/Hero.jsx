@@ -9,6 +9,7 @@ import grass1 from "../../assets/images/grass-1.png";
 import grass2 from "../../assets/images/grass-2.png";
 import grass3 from "../../assets/images/grass-3.jpg";
 import Button from "../common/Button";
+import { motion } from "framer-motion";
 
 
 export default function ProductSlider() {
@@ -37,7 +38,12 @@ export default function ProductSlider() {
     ];
 
     return (
-        <div className="w-full relative mb-10">
+        <motion.div
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.5, ease: "easeInOut" }}
+            className="w-full relative mb-10"
+        >
             <Swiper
                 modules={[Navigation, Autoplay]}
                 navigation={{
@@ -97,6 +103,6 @@ export default function ProductSlider() {
                 </button>
 
             </Swiper>
-        </div>
+        </motion.div>
     );
 }

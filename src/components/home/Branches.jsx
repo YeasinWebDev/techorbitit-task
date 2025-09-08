@@ -6,7 +6,7 @@ import Mumbai from "../../assets/images/Mumbai.png";
 import Hyderabad from "../../assets/images/Hyderabad.png";
 import Goa from "../../assets/images/Goa.png";
 import Button from "../common/Button";
-
+import { motion } from "framer-motion";
 
 
 const locations = {
@@ -46,13 +46,23 @@ export default function Branches() {
   const [active, setActive] = useState("Coimbatore");
 
   return (
-    <div className="relative w-full max-w-6xl mx-auto p-3 md:p-4 lg:p-6 flex flex-col items-center border border-[#002b5533] rounded-2xl">
+    <motion.div
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
+      className="relative w-full max-w-6xl mx-auto p-3 md:p-4 lg:p-6 flex flex-col items-center border border-[#002b5533] rounded-2xl"
+    >
       <h2 className="text-[1rem] font-medium uppercase bg-[#b0dd1d] p-2 rounded-full absolute -top-5">Our Branches</h2>
 
       {/* Tabs */}
       <div className="flex space-x-4 mt-4 mb-6 overflow-x-scroll w-[100%] md:overflow-x-hidden md:items-center md:justify-center">
-        {Object.keys(locations).map((loc) => (
-          <div
+        {Object.keys(locations).map((loc, index) => (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: index * 0.2, ease: "easeInOut" }}
             key={loc}
             onClick={() => setActive(loc)}
             className={`px-4 py-2 text-sm font-medium flex flex-col rounded-2xl items-center gap-2 cursor-pointer ${active === loc
@@ -62,25 +72,36 @@ export default function Branches() {
           >
             <img src={locations[loc].icon} alt="" className="w-10 h-12 object-cover" />
             <span className="uppercase font-medium">{loc}</span>
-          </div>
+          </motion.div>
         ))}
       </div>
 
       {/* Content */}
       <div className="flex items-center flex-col md:flex-row gap-6 w-full">
         {/* Left: Info */}
-        <div className="px-8 py-4 bg-[#002b55] rounded-3xl shadow text-white md:w-[35rem]">
-           <h2 className='font-medium text-[20px] md:text-[30px] mb-5'>Contact Us</h2>
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 1.3, ease: "easeInOut" }}
+          className="px-8 py-4 bg-[#002b55] rounded-3xl shadow text-white md:w-[35rem]"
+        >
+          <h2 className='font-medium text-[20px] md:text-[30px] mb-5'>Contact Us</h2>
           <input type="text" placeholder="Your Name" className="text-[1rem] px-5 py-3 rounded-3xl w-full bg-[#1a4166] outline-none placeholder:text-white mb-4" />
           <input type="text" placeholder="Email" className="text-[1rem] px-5 py-3 rounded-3xl w-full bg-[#1a4166] outline-none placeholder:text-white mb-4" />
           <input type="number" placeholder="Phone" className="text-[1rem] px-5 py-3 rounded-3xl w-full bg-[#1a4166] outline-none placeholder:text-white mb-4" />
           <textarea placeholder="Write message" rows={3} className="text-[1rem] px-5 py-3 rounded-2xl w-full bg-[#1a4166] outline-none placeholder:text-white mb-4 resize-none"></textarea>
 
           <Button button="Submit" />
-        </div>
+        </motion.div>
 
         {/* Right: Map */}
-        <div className="w-full h-[450px] rounded-3xl overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 1.5, ease: "easeInOut" }}
+          className="w-full h-[450px] rounded-3xl overflow-hidden">
           <iframe
             src={locations[active].map}
             width="100%"
@@ -89,8 +110,8 @@ export default function Branches() {
             allowFullScreen=""
             loading="lazy"
           ></iframe>
-        </div>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }

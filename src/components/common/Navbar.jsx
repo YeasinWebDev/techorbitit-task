@@ -4,6 +4,7 @@ import PeopleIcon from "../../assets/icons/PeopleIcon.jsx";
 import { IoSearchOutline } from "react-icons/io5";
 import { HiOutlineMenu, HiOutlineX } from "react-icons/hi";
 import logo from "../../assets/images/logo.png";
+import { motion } from "framer-motion";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,12 @@ function Navbar() {
     ];
 
     return (
-        <div className="max-w-[85rem] mx-auto pt-3 pb-3 flex items-center justify-between relative px-4">
+        <motion.div
+            initial={{ opacity: 0 , y: -50 }}
+            animate={{ opacity: 1 , y: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="max-w-[85rem] mx-auto pt-3 pb-3 flex items-center justify-between relative px-4"
+        >
             <div className="hidden md:flex justify-between items-center gap-8">
                 {routes.map((route) => (
                     <span
@@ -35,12 +41,12 @@ function Navbar() {
             </div>
 
             <div className="hidden md:flex items-center justify-between gap-6">
-                <div className="flex items-center gap-2 cursor-pointer">
+                <div className="flex items-center gap-2 cursor-pointer hover:scale-105 transition-all duration-300">
                     <span className="text-[1.125rem]">Login</span>
                     <PeopleIcon />
                 </div>
-                <IoSearchOutline size={24} className="cursor-pointer" />
-                <div className="relative cursor-pointer">
+                <IoSearchOutline size={24} className="cursor-pointer hover:scale-105 transition-all duration-300" />
+                <div className="relative cursor-pointer hover:scale-105 transition-all duration-300">
                     <BagIcon />
                     <div className="bg-black text-white flex items-center justify-center p-1 text-[12px] w-[16px] h-[16px] rounded-full absolute -top-1 -right-1">
                         10
@@ -83,7 +89,7 @@ function Navbar() {
                     </li>
                 </ul>
             </div>
-        </div>
+        </motion.div>
     );
 }
 
